@@ -1,0 +1,20 @@
+<header class="bar">
+  <div class="wrap">
+    <div class="crumbs">
+      {% for crumb in crumbs %}
+      {% if not loop.first %}<span class="sep" aria-hidden="true">/</span>{% endif %}
+      {% if crumb.get("href") %}<a href="{{ crumb.href }}"{% if loop.first %} class="wordmark"{% endif %}>{{ crumb.label }}</a>{% else %}<span{% if loop.first %} class="wordmark"{% endif %} aria-current="page">{{ crumb.label }}</span>{% endif %}
+      {% endfor %}
+    </div>
+    <nav class="nav" aria-label="{{ t.chrome.nav_label }}">
+      {% for item in nav_items %}
+      <a href="{{ item.href }}">{{ item.label }}</a>
+      {% endfor %}
+      <span class="langs">
+        {% for a in alternates %}
+        <a href="{{ a.relative }}" lang="{{ a.html }}"{% if a.current %} aria-current="true"{% endif %}>{{ a.label }}</a>
+        {% endfor %}
+      </span>
+    </nav>
+  </div>
+</header>

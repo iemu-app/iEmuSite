@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set crumbs = [{"label": "iEmu"}] %}
+{% set nav_items = [{"label": "GitHub", "href": links.github}] %}
+{% set foot_links = [{"label": "GitHub", "href": links.github}] %}
+{% block body %}
+{% include "bar.html" %}
+<main id="main">
+  <div class="wrap home-hero">
+    <h1>{{ t.hero.title }}</h1>
+    <p class="lede">{{ t.hero.lede }}</p>
+  </div>
+  <section class="section" aria-labelledby="projects">
+    <div class="wrap">
+      <h2 id="projects">{{ t.projects.title }}</h2>
+      <ul class="projects">
+        <li>
+          <a class="project" href="{{ site_link('idroid') }}">
+            <img src="{{ root }}assets/img/idroid-emu.svg" alt="" width="88" height="88">
+            <div>
+              <h3>iDroid Emu <span class="state">{{ t.projects.idroid.state }}</span></h3>
+              <p>{{ t.projects.idroid.text }}</p>
+            </div>
+            <span class="go">{{ t.projects.open }} <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,24 @@
+[meta]
+title = "iEmu"
+description = "Open-source emulators for iPhone and iPad."
+
+[chrome]
+skip = "Skip to content"
+nav_label = "Site"
+
+[hero]
+title = "Emulators on iOS"
+lede = "Open-source emulators for iPhone and iPad."
+
+[projects]
+title = "Projects"
+open = "Open"
+
+[projects.idroid]
+state = "open source"
+text = "Android apps on iPhone and iPad. A fork of Andarium."
+
+[foot]
+notes = [
+  "Android, iPhone and iPad are trademarks of their owners.",
+]

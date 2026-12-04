@@ -1,0 +1,144 @@
+[meta]
+title = "iDroid Emu"
+description = "在 iPhone 和 iPad 上執行 Android app。從 Andarium 分支出來，和 iOS 整合得更深：資料夾儲存、WKWebView、原生主畫面。"
+
+[chrome]
+skip = "跳到主要內容"
+nav_label = "本頁"
+
+[nav]
+changes = "主要改進"
+stack = "架構"
+download = "下載"
+
+[hero]
+kicker = "Andarium 的分支"
+lede = "在 iPhone 和 iPad 上執行 Android app。一個普通的 iOS app 裡跑著真正的 Linux 核心，不需要越獄。"
+source = "GitHub 原始碼"
+changes = "主要改進"
+download = "下載"
+soon = "即將推出"
+icon_alt = "iDroid Emu 的 app 圖示：一個方塊，邊線組成 E、i、D"
+
+[[hero.facts]]
+value = "Android 17"
+label = "LineageOS 24 加 microG"
+
+[[hero.facts]]
+value = "iOS 26 以上"
+label = "iPhone 和 iPad，A14 或 M1 以後的晶片"
+
+[[hero.facts]]
+value = "GPL-2.0-or-later"
+label = "開放原始碼"
+
+[origin]
+title = "建立在 Andarium 之上"
+body = [
+  "iDroid Emu 是 [Andarium](upstream) 的分支。Andarium 是 Kernarium 專案的 Android app：Kernarium 用 User-Mode Linux，把 Linux 核心當成一般程式碼放在 iOS app 裡執行，再在上面開機進 Android。核心的宿主、CPU 引擎、GPU 路徑和 Android 的啟動，都是上游的成果。",
+  "這個分支從 Andarium 1.1 出發，並持續帶入上游後來的修改。我們自己的力氣花在 Android 和 iOS 之間：資料放在哪裡、主畫面長什麼樣、網頁由誰來畫，以及 Android 怎麼用上 iOS 本來就做得好的東西。",
+]
+
+[origin.credit]
+title = "upstream"
+text = "Kernarium 的自我介紹是「在 iOS 上原生執行真正的 Linux 核心」。它由 imxieyi 和貢獻者開發，採用 GPL-2.0-or-later；iDroid Emu 的修改也以同樣的授權公開。"
+link = "GitHub 上的 Kernarium"
+
+[changes]
+title = "主要改進"
+intro = "相較於上游的 Andarium，iDroid Emu 做了這些改進，都已經在目前的版本裡。每一項都標上元件名稱，方便在原始碼裡找到。"
+
+[[changes.entries]]
+tag = "darwinfs"
+title = "Android 的儲存空間是資料夾，不是磁碟映像檔"
+text = "Android 的資料放在 app 裡的一般資料夾，由新的檔案系統 `darwinfs` 提供給核心。檔案寫多少才佔多少空間，Android 的共用儲存空間也會出現在 iOS 的「檔案」app 裡。檔案操作在宿主的工作執行緒上進行，寫入變慢時不會卡住 Android。"
+
+[[changes.entries]]
+tag = "WKWebView"
+title = "網頁交給 iOS 來畫"
+text = "Android 的 WebView 改由系統的 WKWebView 提供，原本內建的 Chromium 引擎拿掉了。顯示網頁的 app 用的就是 iOS 的網頁引擎，跟著 iOS 更新，在網頁上也能從螢幕邊緣滑動返回。還有幾處尚未接上，例如下拉重新整理和網頁內的自動填寫。"
+
+[[changes.entries]]
+tag = "IDroidLauncher"
+title = "熟悉的主畫面"
+text = "原生的啟動器取代了原廠的：有 app 格線和 Dock、檔案夾、小工具和 App 資料庫。在 iPad 上，Dock 多了最近使用的 app，可以分割畫面和側拉，還有一個帶視窗和工作列的桌面模式。"
+
+[[changes.entries]]
+tag = "display"
+title = "用滿整個螢幕，避開動態島"
+text = "Android 佔滿整個顯示區。狀態列會避開動態島或瀏海，也避開圓角；解析度可以選原生、二分之一或四分之一。"
+
+[[changes.entries]]
+tag = "host services"
+title = "iOS 已經有的，Android 直接用"
+text = "Android 的通知會變成 iOS 的通知。影片可以用子母畫面播放，並出現在「播放中」的控制項。分享雙向都走 iOS 的分享選單，照片從 iOS 的照片選擇器挑選、也能存回「照片」，檔案可以用「快速查看」打開。"
+
+[[changes.entries]]
+tag = "input"
+title = "你的鍵盤、你的臉、你的 Pencil"
+text = "iOS 的鍵盤就是 Android 的輸入法，空白鍵觸控板也能用。Face ID 或 Touch ID 充當 Android 的指紋感應器，Apple Pencil 則是觸控筆。"
+
+[[changes.entries]]
+tag = "network"
+title = "直接使用 iOS 的網路"
+text = "Android 的連線直接走 iOS 的網路堆疊，DNS 也用 iOS 的，不再經過中間那層使用者模式的 NAT。"
+
+[[changes.entries]]
+tag = "microG"
+title = "LineageOS 加 microG"
+text = "系統由 [LineageOS](lineage) 24 加上 [microG](microg) 建置。microG 是 Google Play 服務的開源替代品，等到有 app 第一次需要時才啟動。系統預先裝好一個瀏覽器。"
+
+[[changes.entries]]
+tag = "aot"
+title = "更多系統程式碼預先轉譯"
+text = "上游會預先轉譯 Android 的系統函式庫，執行時就不必經過直譯器。這個分支把範圍擴大到開機階段的程序、system server、媒體編解碼器，以及最大的幾份預先編譯的 app 程式碼。"
+
+[[changes.entries]]
+tag = "boot"
+title = "開機更快，系統更小"
+text = "Android 裡在 app 中用不到的部分，不是拿掉就是只留介面：電話、藍牙和 NFC 模組、recovery 系統、32 位元支援，以及大約三十個原廠 app。沒有人需要的開機工作也省掉了。"
+
+[stack]
+title = "整體架構"
+intro = "一共三層，每一層都是真正的系統，不是模仿出來的。"
+diagram_alt = "三層堆疊：最上面是 Android，中間是 Linux 核心，最下面是 iOS app"
+
+[[stack.layers]]
+title = "Android"
+text = "LineageOS 24 加 microG，再加上 [iDroidBridge](bridge) 的啟動器和橋接 app，把 Android 接到宿主。"
+
+[[stack.layers]]
+title = "Linux 核心"
+text = "真正的 Linux 6.18 核心，以 User-Mode Linux 的方式建置，所以能當成一般程式碼在 app 裡執行，不需要虛擬化功能。"
+
+[[stack.layers]]
+title = "iOS app"
+text = "也就是宿主。它執行核心、用 Metal 畫出 Android 的畫面，並把 iOS 的東西借給 Android：資料夾、WebKit、相機、通知。"
+
+[download]
+title = "下載"
+soon = "即將推出。"
+intro = "iDroid Emu 還在積極開發中，目前還沒有發布編譯好的版本。在那之前，可以自己從原始碼編譯再側載安裝，步驟在[原始碼倉庫](source)裡。"
+
+[[download.specs]]
+label = "runs on"
+value = "iPhone 和 iPad"
+note = "iOS 26 以上，A14 或 M1 以後的晶片"
+
+[[download.specs]]
+label = "android"
+value = "Android 17"
+note = "LineageOS 24 加 microG，支援 64 位元 app"
+
+[[download.specs]]
+label = "license"
+value = "GPL-2.0-or-later"
+note = "[iDroidBridge](bridge) 裡 Android 端的 overlay 採用 Apache-2.0。"
+
+[foot]
+source = "iDroid（app）"
+bridge = "iDroidBridge（Android 端）"
+upstream = "Kernarium（上游）"
+notes = [
+  "iDroid Emu 是 Andarium 的分支，與 Google、Apple、LineageOS 專案和 microG 都沒有從屬關係。Android 是 Google LLC 的商標；iPhone、iPad、Face ID 和動態島（Dynamic Island）是 Apple Inc. 的商標。這裡提到這些名稱，只是為了說明軟體支援的對象。",
+]

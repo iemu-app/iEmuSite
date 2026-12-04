@@ -1,0 +1,12 @@
+# The root site: iemu.app, and the root of the published tree.
+output = ""
+url = "https://iemu.app/"
+default_language = "en"
+languages = ["en", "zh-hant"]
+
+[[pages]]
+template = "index.html"
+path = ""
+
+[links]
+github = "https://github.com/iemu-app"

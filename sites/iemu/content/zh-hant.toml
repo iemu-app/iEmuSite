@@ -1,0 +1,24 @@
+[meta]
+title = "iEmu"
+description = "在 iPhone 和 iPad 上執行的開源模擬器。"
+
+[chrome]
+skip = "跳到主要內容"
+nav_label = "網站"
+
+[hero]
+title = "iOS 上的模擬器"
+lede = "在 iPhone 和 iPad 上執行的開源模擬器。"
+
+[projects]
+title = "專案"
+open = "前往"
+
+[projects.idroid]
+state = "開源"
+text = "在 iPhone 和 iPad 上執行 Android app。Andarium 的分支。"
+
+[foot]
+notes = [
+  "Android、iPhone、iPad 是各自所有者的商標。",
+]

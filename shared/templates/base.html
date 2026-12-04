@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ lang.html }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ t.meta.title }}</title>
+<meta name="description" content="{{ t.meta.description }}">
+<meta name="theme-color" content="#1E1B4B">
+<link rel="canonical" href="{{ canonical }}">
+{% for a in alternates %}
+<link rel="alternate" hreflang="{{ a.html }}" href="{{ a.absolute }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ default_absolute }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ t.meta.title }}">
+<meta property="og:description" content="{{ t.meta.description }}">
+<meta property="og:url" content="{{ canonical }}">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ t.chrome.skip }}</a>
+{% block body %}{% endblock %}
+<footer class="foot">
+  <div class="wrap">
+    <div class="links">
+      {% for link in foot_links %}
+      <a href="{{ link.href }}">{{ link.label }}</a>
+      {% endfor %}
+    </div>
+    {% for line in t.foot.notes %}
+    <p>{{ line | inline }}</p>
+    {% endfor %}
+  </div>
+</footer>
+</body>
+</html>

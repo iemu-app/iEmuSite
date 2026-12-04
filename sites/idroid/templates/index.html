@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% set crumbs = [{"label": "iEmu", "href": site_link("iemu")}, {"label": "iDroid Emu"}] %}
+{% set nav_items = [
+  {"label": t.nav.changes, "href": "#changes"},
+  {"label": t.nav.stack, "href": "#stack"},
+  {"label": t.nav.download, "href": "#download"},
+  {"label": "GitHub", "href": links.source},
+] %}
+{% set foot_links = [
+  {"label": t.foot.source, "href": links.source},
+  {"label": t.foot.bridge, "href": links.bridge},
+  {"label": t.foot.upstream, "href": links.upstream},
+  {"label": "iEmu", "href": site_link("iemu")},
+] %}
+{% block body %}
+<div class="band">
+  <svg class="ghost" viewBox="0 0 1024 1024" aria-hidden="true"><g fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"><path d="M512 182L797.8 347V677L512 842L226.2 677V347Z"/><path d="M226.2 347L512 512L797.8 347M512 512V842"/></g></svg>
+  {% include "bar.html" %}
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">{{ t.hero.kicker }}</p>
+        <h1>iDroid Emu</h1>
+        <p class="lede">{{ t.hero.lede }}</p>
+        <div class="actions">
+          <span class="button soon">{{ t.hero.download }} <small>{{ t.hero.soon }}</small></span>
+          <a class="button primary" href="{{ links.source }}">{{ t.hero.source }}</a>
+          <a class="button quiet" href="#changes">{{ t.hero.changes }}</a>
+        </div>
+      </div>
+      <div class="art">
+        <img class="icon" src="{{ root }}assets/img/idroid-emu.svg" alt="{{ t.hero.icon_alt }}" width="240" height="240">
+      </div>
+    </div>
+    <ul class="facts">
+      {% for fact in t.hero.facts %}
+      <li><b>{{ fact.value }}</b>{{ fact.label }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+<main id="main">
+  <section class="section" id="origin" aria-labelledby="origin-title">
+    <div class="wrap origin">
+      <div>
+        <h2 id="origin-title">{{ t.origin.title }}</h2>
+        {% for paragraph in t.origin.body %}
+        <p>{{ paragraph | inline }}</p>
+        {% endfor %}
+      </div>
+      <aside class="credit">
+        <h3>{{ t.origin.credit.title }}</h3>
+        <p>{{ t.origin.credit.text | inline }}</p>
+        <p class="more"><a href="{{ links.upstream }}">{{ t.origin.credit.link }} <span aria-hidden="true">→</span></a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="changes" aria-labelledby="changes-title">
+    <div class="wrap">
+      <h2 id="changes-title">{{ t.changes.title }}</h2>
+      <p class="intro">{{ t.changes.intro }}</p>
+      <ul class="changes">
+        {% for item in t.changes.entries %}
+        <li class="change">
+          <span class="tag">{{ item.tag }}</span>
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text | inline }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <h2 id="stack-title">{{ t.stack.title }}</h2>
+      <p class="intro">{{ t.stack.intro }}</p>
+      <div class="stack">
+        <svg viewBox="0 0 400 400" role="img" aria-label="{{ t.stack.diagram_alt }}">
+          <path class="slab" d="M30 290L200 388L370 290"/>
+          <path class="slab" d="M30 200L200 298L370 200"/>
+          <path class="slab top" d="M30 110L200 12L370 110L200 208Z"/>
+          <ellipse class="dot" cx="200" cy="110" rx="30" ry="17"/>
+        </svg>
+        <ol class="layers">
+          {% for layer in t.stack.layers %}
+          <li>
+            <h3>{{ layer.title }}</h3>
+            <p>{{ layer.text | inline }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <h2 id="download-title">{{ t.download.title }}</h2>
+      <p class="soon-line">{{ t.download.soon }}</p>
+      <p class="intro">{{ t.download.intro | inline }}</p>
+      <dl class="specs">
+        {% for spec in t.download.specs %}
+        <div>
+          <dt>{{ spec.label }}</dt>
+          <dd>{{ spec.value }}{% if spec.note %}<small>{{ spec.note | inline }}</small>{% endif %}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+</main>
+{% endblock %}

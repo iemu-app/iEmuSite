@@ -1,0 +1,17 @@
+# idroid.iemu.app, published as the folder iDroid/ of the tree.
+output = "iDroid"
+url = "https://idroid.iemu.app/"
+default_language = "en"
+languages = ["en", "zh-hant"]
+
+[[pages]]
+template = "index.html"
+path = ""
+
+[links]
+source = "https://github.com/iemu-app/iDroid"
+bridge = "https://github.com/iemu-app/iDroidBridge"
+org = "https://github.com/iemu-app"
+upstream = "https://github.com/imxieyi/Kernarium"
+lineage = "https://lineageos.org/"
+microg = "https://microg.org/"

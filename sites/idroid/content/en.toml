@@ -1,0 +1,144 @@
+[meta]
+title = "iDroid Emu"
+description = "Android apps on iPhone and iPad. A fork of Andarium with deeper iOS integration: folder-backed storage, WKWebView, a native home screen."
+
+[chrome]
+skip = "Skip to content"
+nav_label = "Page"
+
+[nav]
+changes = "What's different"
+stack = "How it fits"
+download = "Download"
+
+[hero]
+kicker = "A fork of Andarium"
+lede = "Android apps on iPhone and iPad, running on a real Linux kernel inside an ordinary iOS app. No jailbreak."
+source = "Source on GitHub"
+changes = "What's different"
+download = "Download"
+soon = "coming soon"
+icon_alt = "iDroid Emu app icon: a cube whose edges spell E, i and D"
+
+[[hero.facts]]
+value = "Android 17"
+label = "LineageOS 24 with microG"
+
+[[hero.facts]]
+value = "iOS 26 or later"
+label = "iPhone and iPad, A14 or M1 and newer"
+
+[[hero.facts]]
+value = "GPL-2.0-or-later"
+label = "Open source"
+
+[origin]
+title = "Built on Andarium"
+body = [
+  "iDroid Emu is a fork of [Andarium](upstream), the Android app of the Kernarium project. Kernarium runs a Linux kernel as ordinary code inside an iOS app, using User-Mode Linux, and boots Android on top of it. The kernel host, the CPU engines, the GPU path and the Android bring-up are upstream's work.",
+  "The fork starts from Andarium 1.1 and picks up later upstream changes. Its own effort goes into what sits between Android and iOS: where the data lives, what the home screen is, who renders web pages, and how Android reaches the things iOS already does well.",
+]
+
+[origin.credit]
+title = "upstream"
+text = "Kernarium describes itself as a way to “run a real Linux kernel natively on iOS”. It is developed by imxieyi and contributors under GPL-2.0-or-later, and iDroid Emu publishes its changes under the same license."
+link = "Kernarium on GitHub"
+
+[changes]
+title = "What iDroid Emu changes"
+intro = "Everything below is in the current build. Each item carries the name of its component, so you can find it in the source."
+
+[[changes.entries]]
+tag = "darwinfs"
+title = "Android's storage is folders, not a disk image"
+text = "Android's data lives in ordinary folders inside the app, served to the kernel by a new file system, `darwinfs`. Space is used only as files are written, and Android's shared storage shows up in the iOS Files app. File operations run on host worker threads, so a slow write does not stall Android."
+
+[[changes.entries]]
+tag = "WKWebView"
+title = "Web pages are rendered by iOS"
+text = "Android's WebView is backed by the system's WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. Some corners are not bridged yet, such as pull to refresh and autofill inside a page."
+
+[[changes.entries]]
+tag = "IDroidLauncher"
+title = "A home screen that feels at home"
+text = "A native launcher replaces the stock one: an app grid with a dock, folders, widgets and an App Library. On iPad it adds recent apps in the dock, split screen and Slide Over, and a desktop mode with windows and a taskbar."
+
+[[changes.entries]]
+tag = "display"
+title = "The whole screen, around the island"
+text = "Android fills the entire display. Its status bar is laid out around the Dynamic Island or notch and the rounded corners, and you pick the resolution: native, half or quarter."
+
+[[changes.entries]]
+tag = "host services"
+title = "Android uses what iOS already has"
+text = "Android notifications appear as iOS notifications. Video plays in Picture in Picture with Now Playing controls. Sharing goes through the iOS share sheet in both directions, photos come from the iOS photo picker and can be saved to Photos, and files open in Quick Look."
+
+[[changes.entries]]
+tag = "input"
+title = "Your keyboard, your face, your Pencil"
+text = "The iOS keyboard is Android's input method, with the space-bar trackpad. Face ID or Touch ID answers as Android's fingerprint sensor, and Apple Pencil arrives as a stylus."
+
+[[changes.entries]]
+tag = "network"
+title = "The iOS network, directly"
+text = "Android's connections go straight through the iOS network stack with DNS from iOS, replacing the user-mode NAT in between."
+
+[[changes.entries]]
+tag = "microG"
+title = "LineageOS with microG"
+text = "The system is built from [LineageOS](lineage) 24 with [microG](microg), an open-source replacement for Google Play services that starts only when an app first asks for it. A browser is preinstalled."
+
+[[changes.entries]]
+tag = "aot"
+title = "More of the system translated ahead of time"
+text = "Upstream translates Android's system libraries ahead of time so they need no interpreter. The fork widens that set to the boot processes, the system server, the media codecs and the largest precompiled app code."
+
+[[changes.entries]]
+tag = "boot"
+title = "A shorter boot and a smaller system"
+text = "Parts of Android that have no use inside an app are removed or reduced to their interfaces: telephony, Bluetooth and NFC modules, the recovery system, 32-bit support and about thirty stock apps. Boot work that nothing needs is skipped."
+
+[stack]
+title = "How it fits together"
+intro = "Three layers, each a real system and not an imitation of one."
+diagram_alt = "Three stacked layers: Android on top, the Linux kernel in the middle, the iOS app at the bottom"
+
+[[stack.layers]]
+title = "Android"
+text = "LineageOS 24 with microG, plus the launcher and bridge apps from [iDroidBridge](bridge) that connect Android to the host."
+
+[[stack.layers]]
+title = "Linux kernel"
+text = "A real Linux 6.18 kernel built as User-Mode Linux, so it runs as ordinary code inside the app, with no hypervisor."
+
+[[stack.layers]]
+title = "iOS app"
+text = "The host. It runs the kernel, draws Android's screen with Metal, and lends Android pieces of iOS: folders, WebKit, the camera, notifications."
+
+[download]
+title = "Download"
+soon = "Coming soon."
+intro = "iDroid Emu is under active development and no build is published yet. Until one is, it can be built from source and sideloaded; the steps are in the [repository](source)."
+
+[[download.specs]]
+label = "runs on"
+value = "iPhone and iPad"
+note = "iOS 26 or later, A14 or M1 chip and newer"
+
+[[download.specs]]
+label = "android"
+value = "Android 17"
+note = "LineageOS 24 with microG, 64-bit apps"
+
+[[download.specs]]
+label = "license"
+value = "GPL-2.0-or-later"
+note = "The Android-side overlay in [iDroidBridge](bridge) is Apache-2.0."
+
+[foot]
+source = "iDroid (app)"
+bridge = "iDroidBridge (Android side)"
+upstream = "Kernarium (upstream)"
+notes = [
+  "iDroid Emu is a fork of Andarium. It is not affiliated with Google, Apple, the LineageOS project or microG. Android is a trademark of Google LLC. iPhone, iPad, Face ID and Dynamic Island are trademarks of Apple Inc. These names only describe what the software works with.",
+]
