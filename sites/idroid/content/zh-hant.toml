@@ -46,7 +46,7 @@ link = "GitHub 上的 Kernarium"
 
 [changes]
 title = "主要改進"
-intro = "相較於上游的 Andarium，iDroid Emu 做了這些改進，都已經在目前的版本裡。每一項都標上元件名稱，方便在原始碼裡找到。"
+intro = "這是 iDroid Emu 1.0 相較於上游 Andarium 的改進。大部分已經在原始碼裡，其餘會在 1.0 之前完成。每一項都標上元件名稱，方便在原始碼裡找到。"
 
 [[changes.entries]]
 tag = "darwinfs"
@@ -56,7 +56,7 @@ text = "Android 的資料放在 app 裡的一般資料夾，由新的檔案系�
 [[changes.entries]]
 tag = "WKWebView"
 title = "網頁交給 iOS 來畫"
-text = "Android 的 WebView 改由系統的 WKWebView 提供，原本內建的 Chromium 引擎拿掉了。顯示網頁的 app 用的就是 iOS 的網頁引擎，跟著 iOS 更新，在網頁上也能從螢幕邊緣滑動返回。還有幾處尚未接上，例如下拉重新整理和網頁內的自動填寫。"
+text = "Android 的 WebView 改由系統的 WKWebView 提供，原本內建的 Chromium 引擎拿掉了。顯示網頁的 app 用的就是 iOS 的網頁引擎，跟著 iOS 更新，在網頁上也能從螢幕邊緣滑動返回。少數功能目前還接不上，例如網頁內的自動填寫。"
 
 [[changes.entries]]
 tag = "IDroidLauncher"
@@ -71,7 +71,12 @@ text = "Android 佔滿整個顯示區。狀態列會避開動態島或瀏海，�
 [[changes.entries]]
 tag = "host services"
 title = "iOS 已經有的，Android 直接用"
-text = "Android 的通知會變成 iOS 的通知。影片可以用子母畫面播放，並出現在「播放中」的控制項。分享雙向都走 iOS 的分享選單，照片從 iOS 的照片選擇器挑選、也能存回「照片」，檔案可以用「快速查看」打開。"
+text = "Android 的通知會變成 iOS 的通知，定位由 iOS 提供，震動交給 Taptic Engine。分享雙向都走 iOS 的分享選單。App 要拍照或選照片時，開的是 iOS 的相機和照片選擇器；照片能存回「照片」，檔案可以用「快速查看」打開。"
+
+[[changes.entries]]
+tag = "media"
+title = "影片不中斷"
+text = "全螢幕影片可以接到 iOS 的子母畫面繼續播放，並出現在「播放中」的控制項。AAC 音訊交給 iOS 解碼，和上游的硬體影片解碼並行；以 ClearKey 保護的影片也能播放。"
 
 [[changes.entries]]
 tag = "input"
@@ -87,6 +92,11 @@ text = "Android 的連線直接走 iOS 的網路堆疊，DNS 也用 iOS 的，�
 tag = "microG"
 title = "LineageOS 加 microG"
 text = "系統由 [LineageOS](lineage) 24 加上 [microG](microg) 建置。microG 是 Google Play 服務的開源替代品，等到有 app 第一次需要時才啟動。系統預先裝好一個瀏覽器。"
+
+[[changes.entries]]
+tag = "adb"
+title = "ADB 由你決定"
+text = "App 裡有一頁列出允許透過 ADB 偵錯 Android 的電腦，可以新增或移除。ADB 監聽的網路連接埠也由你指定。"
 
 [[changes.entries]]
 tag = "aot"

@@ -46,7 +46,7 @@ link = "Kernarium on GitHub"
 
 [changes]
 title = "What iDroid Emu changes"
-intro = "Everything below is in the current build. Each item carries the name of its component, so you can find it in the source."
+intro = "This is what iDroid Emu 1.0 adds to Andarium. Most of it is already in the source, and the rest is being finished for 1.0. Each item carries the name of its component, so you can find it there."
 
 [[changes.entries]]
 tag = "darwinfs"
@@ -56,7 +56,7 @@ text = "Android's data lives in ordinary folders inside the app, served to the k
 [[changes.entries]]
 tag = "WKWebView"
 title = "Web pages are rendered by iOS"
-text = "Android's WebView is backed by the system's WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. Some corners are not bridged yet, such as pull to refresh and autofill inside a page."
+text = "Android's WebView is backed by the system's WKWebView, and the bundled Chromium engine is gone. Apps that show web content get the iOS web engine and its updates, and the back swipe from the screen edge works over a page. A few things stay out of reach for now, such as autofill inside a page."
 
 [[changes.entries]]
 tag = "IDroidLauncher"
@@ -71,7 +71,12 @@ text = "Android fills the entire display. Its status bar is laid out around the 
 [[changes.entries]]
 tag = "host services"
 title = "Android uses what iOS already has"
-text = "Android notifications appear as iOS notifications. Video plays in Picture in Picture with Now Playing controls. Sharing goes through the iOS share sheet in both directions, photos come from the iOS photo picker and can be saved to Photos, and files open in Quick Look."
+text = "Android notifications appear as iOS notifications, location comes from iOS, and vibration plays through the Taptic Engine. Sharing goes through the iOS share sheet in both directions. An app that asks for a photo gets the iOS camera or the iOS photo picker, pictures can be saved to Photos, and files open in Quick Look."
+
+[[changes.entries]]
+tag = "media"
+title = "Video that keeps playing"
+text = "Full-screen video continues in iOS Picture in Picture, with Now Playing controls. AAC audio is decoded by iOS, next to upstream's hardware video decoding, and ClearKey-protected video plays."
 
 [[changes.entries]]
 tag = "input"
@@ -87,6 +92,11 @@ text = "Android's connections go straight through the iOS network stack with DNS
 tag = "microG"
 title = "LineageOS with microG"
 text = "The system is built from [LineageOS](lineage) 24 with [microG](microg), an open-source replacement for Google Play services that starts only when an app first asks for it. A browser is preinstalled."
+
+[[changes.entries]]
+tag = "adb"
+title = "ADB on your terms"
+text = "A page in the app lists the computers allowed to debug Android over ADB and lets you add or remove them. You also choose the network port ADB listens on."
 
 [[changes.entries]]
 tag = "aot"
