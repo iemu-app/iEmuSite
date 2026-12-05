@@ -10,3 +10,6 @@ path = ""
 
 [links]
 github = "https://github.com/iemu-app"
+# Unrelated projects with a similar name, named in the footer note.
+iemu-android = "https://github.com/iEMU-Android"
+idroid-project = "https://github.com/iDroid-Project"

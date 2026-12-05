@@ -20,5 +20,6 @@ text = "Android apps on iPhone and iPad. A fork of Andarium."
 
 [foot]
 notes = [
+  "iEmu and iDroid Emu are not affiliated with other projects that have the same or a similar name, such as [iEMU](iemu-android) (iOS emulation on Android), iDroid PSP (a PSP emulator for Android) or the [iDroid Project](idroid-project) (Android on early iPhones).",
   "Android, iPhone and iPad are trademarks of their owners.",
 ]
