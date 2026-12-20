@@ -151,4 +151,6 @@ bridge = "iDroidBridge（Android 端）"
 upstream = "Kernarium（上游）"
 notes = [
   "iDroid Emu 是 Andarium 的分支，與 Google、Apple、LineageOS 專案和 microG 都沒有從屬關係。Android 是 Google LLC 的商標；iPhone、iPad、Face ID 和動態島（Dynamic Island）是 Apple Inc. 的商標。這裡提到這些名稱，只是為了說明軟體支援的對象。",
+  "iDroid Emu 與其他同名或名稱相近的專案沒有關係。[iDroid](idroid-tiann)（idroid.run，在 Android app 裡執行 iOS）和我們只是恰好同名：我們從 2026 年 11 月起就使用 iDroid 這個名字（見我們的[第一個提交](first-commit)），並在 2026 年 12 月 2 日於 GitHub 公開原始碼，早於它在 2026 年 12 月 9 日的第一次發布。",
+  "其他名稱相近的專案還有 [iEMU](iemu-android)（Android 上的 iOS 模擬）、更早的 [iEmu](iemu-qemu)（2011 年以 QEMU 模擬 iOS）、[iDroid PSP](idroid-psp)（Android 上的 PSP 模擬器）和 [iDroid Project](idroid-project)（在早期 iPhone 上執行 Android）。雖然它們都不是我們的專案，我們非常樂意看到模擬器生態繁榮發展，也祝它們一切順利。",
 ]
