@@ -20,6 +20,8 @@ text = "在 iPhone 和 iPad 上執行 Android app。Andarium 的分支。"
 
 [foot]
 notes = [
-  "iEmu 和 iDroid Emu 與其他同名或名稱相近的專案沒有關係，例如 [iEMU](iemu-android)（Android 上的 iOS 模擬）、更早的 [iEmu](iemu-qemu)（2011 年以 QEMU 模擬 iOS）、[iDroid](idroid-run)（idroid.run，在 Android app 裡執行 iOS）、[iDroid PSP](idroid-psp)（Android 上的 PSP 模擬器）和 [iDroid Project](idroid-project)（在早期 iPhone 上執行 Android）。雖然它們不是我們的專案，我們非常樂意看到模擬器生態繁榮發展，也祝它們一切順利。",
+  "iEmu 與其他同名或名稱相近的專案沒有關係，例如 [iEMU](iemu-android)（Android 上的 iOS 模擬）和更早的 [iEmu](iemu-qemu)（2011 年以 QEMU 模擬 iOS）。",
+  "iDroid Emu 與其他同名或名稱相近的專案沒有關係，例如 [iDroid](idroid-run)（idroid.run，在 Android app 裡執行 iOS）、[iDroid PSP](idroid-psp)（Android 上的 PSP 模擬器）和 [iDroid Project](idroid-project)（在早期 iPhone 上執行 Android）。",
+  "雖然這些都不是我們的專案，我們非常樂意看到模擬器生態繁榮發展，也祝它們一切順利。",
   "Android、iPhone、iPad 是各自所有者的商標。",
 ]

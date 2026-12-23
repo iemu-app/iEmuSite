@@ -15,12 +15,10 @@ org = "https://github.com/iemu-app"
 upstream = "https://github.com/imxieyi/Kernarium"
 lineage = "https://lineageos.org/"
 microg = "https://microg.org/"
-# Projects with the same or a similar name, named in the footer notes
-# (the home page names the same ones in sites/iemu/site.toml).
+# Projects named iDroid or close to it, named in the footer notes. The iEmu
+# namesakes are named only on the home page (sites/iemu/site.toml).
 idroid-tiann = "https://github.com/tiann/iDroid"
 # Our first commit under the name iDroid, the evidence for the date in the note.
 first-commit = "https://github.com/iemu-app/iDroidBridge/commit/f030ca27cbc8f8656943a68b676053ff2cfcbbff"
-iemu-android = "https://github.com/iEMU-Android"
-iemu-qemu = "https://theapplewiki.com/wiki/IEmu"
 idroid-psp = "https://play.google.com/store/apps/details?id=com.idroid.pspemulator"
 idroid-project = "https://github.com/iDroid-Project"

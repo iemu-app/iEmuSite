@@ -20,6 +20,8 @@ text = "Android apps on iPhone and iPad. A fork of Andarium."
 
 [foot]
 notes = [
-  "iEmu and iDroid Emu are not affiliated with other projects that have the same or a similar name, such as [iEMU](iemu-android) (iOS emulation on Android), the earlier [iEmu](iemu-qemu) (iOS in QEMU, 2011), [iDroid](idroid-run) at idroid.run (iOS inside an Android app), [iDroid PSP](idroid-psp) (a PSP emulator for Android) or the [iDroid Project](idroid-project) (Android on early iPhones). They are not ours, but we are glad to see them: a thriving emulator ecosystem is good for everyone, and we wish them well.",
+  "iEmu is not affiliated with other projects that have the same or a similar name, such as [iEMU](iemu-android) (iOS emulation on Android) or the earlier [iEmu](iemu-qemu) (iOS in QEMU, 2011).",
+  "iDroid Emu is not affiliated with other projects that have the same or a similar name, such as [iDroid](idroid-run) at idroid.run (iOS inside an Android app), [iDroid PSP](idroid-psp) (a PSP emulator for Android) or the [iDroid Project](idroid-project) (Android on early iPhones).",
+  "None of these projects is ours, but we are glad to see them: a thriving emulator ecosystem is good for everyone, and we wish them well.",
   "Android, iPhone and iPad are trademarks of their owners.",
 ]

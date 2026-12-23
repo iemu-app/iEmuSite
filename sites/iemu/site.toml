@@ -10,7 +10,8 @@ path = ""
 
 [links]
 github = "https://github.com/iemu-app"
-# Unrelated projects with a similar name, named in the footer note.
+# Unrelated projects with a similar name, named in the footer notes
+# (one note for the iEmu names, one for the iDroid names).
 iemu-android = "https://github.com/iEMU-Android"
 # The 2011 iEmu: its own repository and site are gone, so this is its wiki page.
 iemu-qemu = "https://theapplewiki.com/wiki/IEmu"
